@@ -101,4 +101,6 @@ From the repository root, run `python -m http.server 8000`, then open `http://lo
 
 ## License and attribution
 
-Copyright and licensing must be confirmed by the repository owner before public release. No open-source license is granted by this package. See [LICENSE-NOTICE.md](LICENSE-NOTICE.md). Nintex and K2 are trademarks of their respective owners; this extension is not represented as officially endorsed or supported.
+K2 Dynamic Buttons is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Andrey Kholinov.
+
+Nintex and K2 are trademarks of their respective owners. This independent extension is not represented as officially endorsed or supported by Nintex. The MIT License applies to this project, not to the Nintex K2 platform or third-party software.

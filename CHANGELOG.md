@@ -1,5 +1,8 @@
 # Changelog
 
+## Licensing update
+- Adopt MIT License for the project; no changes to the v0.2.0 JavaScript or DataLabel payload.
+
 ## v0.2.0 — publication package
 - Preserves original user-tested v0.2.0 JavaScript and DataLabel payload unchanged.
 - Adds README, configuration recipes, standalone mock demo and packaging checks.
