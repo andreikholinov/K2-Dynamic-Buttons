@@ -1,19 +1,23 @@
 # K2 Dynamic Buttons
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Dynamic actions. Native K2 execution. Modern user experience.**
 
 A client-side extension for Nintex Automation (K2) SmartForms, previously developed under the name **K2 Advanced Action Buttons**. It converts the workflow actions in an existing Drop-Down List into configurable action buttons, without changing the workflow definition or replacing the original submission rule.
 
-**Release:** v0.2.0 · community/sample extension · not an official Nintex product or supported API.
+**Release:** v0.3.0 · public preview · community/sample extension · not an official Nintex product or supported API.
 
-[Interactive demo](demo/index.html) · [Installation script](dist/K2AdvancedActionButtons-v0.2.0-DataLabel.txt) · [Configuration examples](examples/configurations.md) · [Changelog](CHANGELOG.md)
+[Configuration Builder](demo/index.html) · [Configuration Reference (web)](docs/index.html) · [Reference (Markdown)](docs/configuration-reference.md) · [Installation ZIP](dist/K2-Dynamic-Buttons-v0.3.0-Installation.zip) · [DataLabel script](dist/K2DynamicButtons-v0.3.0-DataLabel.txt) · [Configuration examples](examples/configurations.md) · [Changelog](CHANGELOG.md)
 
 ## Features
 
 - Dynamic discovery of workflow actions; ignores blank options and rechecks availability before submission.
 - Native K2 selection via `uiDropdown.SelectValueAtIndex()` and verification via `SelectedValue()`.
 - Optional direct submission through the original K2 button; selection-only mode for testing.
-- Solid, outline, soft and minimal styles; small, medium and large sizes; left, center, right and stretch alignment.
+- Five styles: Solid, Outline, Soft, Minimal and K2 Style Profile; semantic K2 roles and automatic custom-style fallback.
+- Equal-width responsive layout (enabled by default), optional natural widths, three custom sizes and four alignments.
+- K2 mode inherits active profile colors, typography, spacing and rounding via CSS variables; no template buttons required.
 - Automatic English action colors and text icons; custom appearance overrides; light/dark/auto theme.
 - Optional confirmation, loading spinner, temporary repeated-click lock and responsive wrapping.
 - Polling for changes to actions and control state; basic disabled/read-only detection.
@@ -33,7 +37,7 @@ A client-side extension for Nintex Automation (K2) SmartForms, previously develo
    | Visible | Yes |
    | Text / Expression | Entire installation script |
 
-4. Copy the entire [DataLabel script](dist/K2AdvancedActionButtons-v0.2.0-DataLabel.txt), including its `<script>` tags, into the DataLabel Text or associated Expression. Adjust `submitButtonName` in the configuration if required. Use only trusted reviewed code; disabling HTML sanitization allows script execution.
+4. Copy the entire [DataLabel script](dist/K2DynamicButtons-v0.3.0-DataLabel.txt), including its `<script>` tags, into the DataLabel Text or associated Expression. Adjust `submitButtonName` in the configuration if required. Use only trusted reviewed code; disabling HTML sanitization allows script execution.
 5. For the first run, set `autoSubmit`, `hideDropdown`, and `hideSubmitButton` to `false`. Save/check in the View and Form as appropriate and open a test task in Runtime. Verify each generated button selects the correct native action. Existing change rules may still run.
 6. Enable `autoSubmit: true` and test actual task submission, validation failures, confirmation cancellation and long-running rules on disposable tasks. Once verified, enable both hide settings. Do not remove the native controls or their rules.
 
@@ -41,29 +45,18 @@ A client-side extension for Nintex Automation (K2) SmartForms, previously develo
 
 Edit the `config` object at the top of the installation script. The standalone JavaScript file contains the same implementation without script tags; server hosting is optional, not required for this release.
 
-| Key | Default | Meaning |
-|---|---|---|
-| `markerName` | `K2ActionButtons` | DataLabel control name |
-| `submitButtonName` | `ActionTask Button` | Native submission control name |
-| `autoSubmit` | `true` | Click original submission button after selection |
-| `hideDropdown` | `true` | Visually clip native dropdown |
-| `hideSubmitButton` | `true` | Visually clip native button in direct mode |
-| `buttonStyle` | `solid` | solid / outline / soft / minimal |
-| `alignment` | `left` | left / center / right / stretch |
-| `buttonSize` | `medium` | small / medium / large |
-| `showIcons` | `true` | Show text icons |
-| `theme` | `auto` | auto / light / dark |
-| `borderRadius` | `8` | Corner radius in px |
-| `gap` | `10` | Button gap in px |
-| `confirmActions` | `[]` | Case-insensitive action labels requiring browser confirmation |
-| `showLoading` | `true` | Show spinner during temporary lock |
-| `debug` | `true` | Console logging |
-| `refreshInterval` | `500` | Polling interval (ms) |
-| `submitDelay` | `300` | Delay between selection and native click (ms) |
-| `unlockDelay` | `2500` | Delay after native click before unlocking (ms) |
-| `actionStyles` | `{}` | Map of action names to color, darkColor and icon |
+The default mode is `buttonStyle: "k2"`, `equalWidth: true`, `showIcons: false`. To keep the v0.2.0 visual appearance, select `buttonStyle: "solid"`, `equalWidth: false`, `showIcons: true`.
 
-See [examples](examples/configurations.md) for copyable settings. Layout is relative to the marker's table cell, not the entire View. Use six-digit hex colors for soft styling. Auto theme uses CSS markers or OS/browser preference, not every K2 style profile.
+```javascript
+buttonStyle: "k2",
+alignment: "left",
+equalWidth: true,
+showIcons: false,
+confirmActions: ["Reject"],
+k2FallbackStyle: "solid",
+```
+
+These are property replacements inside the full configuration object, not a standalone script. See the [complete configuration reference](docs/configuration-reference.md) for all 22 properties, defaults, allowed values, precedence, examples and operational limitations. The [Configuration Builder](demo/index.html) generates a full `const config` block that can replace the existing block. It previews the actual distributed script with a simulated K2 widget and illustrative profile tokens.
 
 ## How it works
 
@@ -73,7 +66,7 @@ The script uses one global instance (`window.K2ActionButtons`); all markers shar
 
 ## Compatibility and limitations
 
-The original v0.2.0 was reported working in the author's K2 Runtime; diagnostic logs from development showed runtime resource version `5.1020.26118.1`. This is not a certification for a specific marketed K2 version or all Fix Packs. The source is preserved byte-for-byte in this repository.
+The author confirmed Style Profile inheritance and the Beta 3 layout correction in K2 5.9.1 Runtime. v0.3.0 preserves the Beta 3 functional code; only the version identifier changes. This is a community preview, not a compatibility certification for every K2 version or Fix Pack.
 
 - Uses internal, undocumented K2 widget interfaces; retest after upgrades.
 - A fixed delay is **not** a K2 rule completion signal. The spinner and click lock do not guarantee completion or exactly-once execution. Keep authorization and duplicate protection in the underlying application; test asynchronous change rules and validation carefully.
@@ -88,12 +81,17 @@ The original v0.2.0 was reported working in the author's K2 Runtime; diagnostic 
 |---|---|
 | No buttons | Literal/Sanitize HTML/Visible, exact marker name, same-cell placement, populated list |
 | Disabled buttons | Native dropdown or button state, unique submission control name |
-| Wrong alignment | Available table cell width |
-| Syntax error in DataLabel | Copy entire TXT; do not add `//` comments (K2 may strip line breaks) |
+| Wrong alignment | Available table cell width, `alignment`, `equalWidth`; narrow layouts wrap |
+| K2 colors not applied | Confirm the active Style Profile exposes all required button tokens; check fallback warning |
+| Syntax error in DataLabel | Copy entire TXT; avoid all comments in the DataLabel (K2 may strip line breaks) |
 | Action not submitted | Enable debug, verify `autoSubmit`, control name, original K2 rule and current task |
 | Long rule / validation issue | Return to selection-only mode and test native rule separately |
 
 To uninstall, remove the DataLabel, save the View/Form and reload Runtime. Original controls remain in place.
+
+## Upgrade from v0.2.x
+
+Replace the entire DataLabel payload with the v0.3.0 TXT file, then reapply your settings using the full new configuration object. Do not copy the old object wholesale: it lacks the new options. Keep a backup of the working payload. Older distribution files are retained for existing links; use the versioned v0.3.0 files for new installations.
 
 ## Local demo and checks
 
@@ -103,4 +101,4 @@ From the repository root, run `python -m http.server 8000`, then open `http://lo
 
 K2 Dynamic Buttons is licensed under the [MIT License](LICENSE). Copyright (c) 2026 Andrey Kholinov.
 
-Nintex and K2 are trademarks of their respective owners. This independent extension is not represented as officially endorsed or supported by Nintex. The MIT License applies to this project, not to the Nintex K2 platform or third-party software.
+Nintex and K2 are trademarks of their respective owners. This independent extension is not represented as officially endorsed or supported by Nintex. The MIT License applies to this project, not to the Nintex K2 platform or third-party software. The installation payload intentionally contains no license comments; keep the separate LICENSE file with distributed copies.

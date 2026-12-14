@@ -1,6 +1,16 @@
 # Changelog
 
-## Licensing update
+## v0.3.0 — K2 Style Profile & Equal Width (2026-12-14)
+- Added `k2` rendering mode, native semantic role mapping and token-based custom-style fallback.
+- Added equal-width responsive grid and corrected DataLabel width handling (Beta 3).
+- Defaults now use K2 profile mode, equal widths and no text icons.
+- Retains existing workflow action selection and submission mechanism.
+- Added full configuration reference, example recipes and interactive Configuration Builder.
+- Clean DataLabel and JS payloads; separate MIT LICENSE.
+- Functional baseline: user-tested Beta 3; only version strings changed for this release.
+
+
+## v0.2.1 — Licensing update
 - Adopt MIT License for the project; no changes to the v0.2.0 JavaScript or DataLabel payload.
 
 ## v0.2.0 — publication package

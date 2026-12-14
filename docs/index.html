@@ -1,0 +1,460 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configuration reference | K2 Dynamic Buttons</title><link rel="stylesheet" href="../assets/site.css"></head><body><header><nav><a class="brand" href="../index.html">K2 Dynamic Buttons <span class="tiny">v0.3.0</span></a><a href="../demo/index.html">Builder</a><a href="../docs/index.html">Reference</a><a href="https://github.com/andreikholinov/K2-Dynamic-Buttons">GitHub ↗</a></nav></header><main><div class="eyebrow">Developer documentation / 22 parameters</div><div class="doclayout"><aside class="card toc"><strong>On this page</strong><a href="#default-configuration">Default configuration</a><a href="#1-control-binding-and-execution">1. Control binding and execution</a><a href="#2-appearance-and-layout">2. Appearance and layout</a><a href="#3-confirmation-and-progress">3. Confirmation and progress</a><a href="#4-diagnostics-and-timing">4. Diagnostics and timing</a><a href="#5-individual-action-appearance-actionstyles">5. Individual action appearance — actionStyles</a><a href="#6-k2-style-profile-mapping-k2stylemapping">6. K2 Style Profile mapping — k2StyleMapping</a><a href="#7-k2-fallback-k2fallbackstyle">7. K2 fallback — k2FallbackStyle</a><a href="#8-configuration-precedence">8. Configuration precedence</a><a href="#9-example-presets">9. Example presets</a><a href="#10-additional-configuration-examples">10. Additional configuration examples</a><a href="#11-implementation-notes">11. Implementation notes</a></aside><article class="card doc"><h1>K2 Dynamic Buttons — Configuration Reference</h1>
+<p><strong>Version:</strong> 0.3.0<br/>
+<strong>Platform:</strong> Nintex Automation (K2) SmartForms<br/>
+<strong>Status:</strong> Public preview; K2 Style Profile support and the corrected layout were verified by the author in K2 5.9.1; validate each deployment.</p>
+<p>This reference describes the actual behavior of the v0.3.0 distribution. Edit the <code>config</code> object at the beginning of the DataLabel installation script. Keep all configuration keys present; this version does not merge an incomplete configuration with a separate default object. Examples below are replacements for individual properties, not standalone scripts. Keep comments and license text outside the DataLabel payload. The repository's MIT License remains a separate file.</p>
+<h2 id="default-configuration">Default configuration</h2>
+<pre><code class="language-javascript">const config = {
+    markerName: "K2ActionButtons",
+    submitButtonName: "ActionTask Button",
+    autoSubmit: true,
+    hideDropdown: true,
+    hideSubmitButton: true,
+    buttonStyle: "k2",
+    alignment: "left",
+    buttonSize: "medium",
+    equalWidth: true,
+    showIcons: false,
+    theme: "auto",
+    borderRadius: 8,
+    gap: 10,
+    confirmActions: [],
+    showLoading: true,
+    debug: true,
+    refreshInterval: 500,
+    submitDelay: 300,
+    unlockDelay: 2500,
+    actionStyles: {},
+    k2StyleMapping: {
+        Approve: "main", Accept: "main", Submit: "main",
+        Reject: "destructive", Decline: "destructive",
+        Rework: "quiet", Return: "quiet", Revise: "quiet", Cancel: "quiet",
+        default: "normal"
+    },
+    k2FallbackStyle: "solid"
+};
+</code></pre>
+<p>The release changes the version identifier only relative to the tested Beta 3 source. No template buttons or Style Profile GUIDs are needed. Keep the original K2 controls in the View.</p>
+<h2 id="1-control-binding-and-execution">1. Control binding and execution</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type / supported values</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>markerName</code></td>
+<td>String; exact K2 DataLabel control name</td>
+<td><code>"K2ActionButtons"</code></td>
+<td>Locates a standard DataLabel by its runtime <code>name</code> attribute and DataLabel CSS class. The DataLabel must share a table cell with exactly one standard Drop-Down List.</td>
+</tr>
+<tr>
+<td><code>submitButtonName</code></td>
+<td>String; exact K2 Button control name</td>
+<td><code>"ActionTask Button"</code></td>
+<td>Identifies a unique original submission button within the same K2 View (<code>.panel</code>). Required for direct execution. Use the control name, not its displayed caption.</td>
+</tr>
+<tr>
+<td><code>autoSubmit</code></td>
+<td>Boolean: <code>true</code>, <code>false</code></td>
+<td><code>true</code></td>
+<td>Selects the native action, verifies it and triggers the original button after <code>submitDelay</code>. If false, selects only; any existing Drop-Down List change rules may still execute.</td>
+</tr>
+<tr>
+<td><code>hideDropdown</code></td>
+<td>Boolean</td>
+<td><code>true</code></td>
+<td>Visually conceals the original Drop-Down List while retaining it in the DOM. Set false to inspect native selection.</td>
+</tr>
+<tr>
+<td><code>hideSubmitButton</code></td>
+<td>Boolean</td>
+<td><code>true</code></td>
+<td>Visually conceals the original submission button only when <code>autoSubmit</code> is true. When <code>autoSubmit</code> is false, the component does not hide the native submission button.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original controls must remain available to K2 rules. Do not independently hide them through K2 rules when expecting Dynamic Buttons to work: the component respects native visibility and enabled/read-only states detected by the current implementation. These checks are not an authorization mechanism.</p>
+<h2 id="2-appearance-and-layout">2. Appearance and layout</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type / supported values</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buttonStyle</code></td>
+<td>String: <code>solid</code>, <code>outline</code>, <code>soft</code>, <code>minimal</code>, <code>k2</code></td>
+<td><code>"k2"</code></td>
+<td>Selects the rendering mode. <code>k2</code> inherits the active K2 Style Profile if required tokens exist.</td>
+</tr>
+<tr>
+<td><code>alignment</code></td>
+<td>String: <code>left</code>, <code>center</code>, <code>right</code>, <code>stretch</code></td>
+<td><code>"left"</code></td>
+<td>Aligns buttons relative to the DataLabel container. Stretch expands them across the available width; equal-width mode uses grid columns.</td>
+</tr>
+<tr>
+<td><code>buttonSize</code></td>
+<td>String: <code>small</code>, <code>medium</code>, <code>large</code></td>
+<td><code>"medium"</code></td>
+<td>Sets font size and padding for the four custom styles. Ignored while K2 profile mode is active.</td>
+</tr>
+<tr>
+<td><code>equalWidth</code></td>
+<td>Boolean</td>
+<td><code>true</code></td>
+<td>Uses a responsive grid with equal-width columns. Measures the largest button, including its label, icon and padding. False restores natural widths in non-stretch desktop layouts.</td>
+</tr>
+<tr>
+<td><code>showIcons</code></td>
+<td>Boolean</td>
+<td><code>false</code></td>
+<td>Shows or hides action text icons, including custom icons. Loading indicators are controlled separately.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td>String: <code>auto</code>, <code>light</code>, <code>dark</code></td>
+<td><code>"auto"</code></td>
+<td>Controls custom-style colors. Auto checks supported ancestor theme markers or browser dark-mode preference. Does not recolor an active K2 Style Profile.</td>
+</tr>
+<tr>
+<td><code>borderRadius</code></td>
+<td>Non-negative number, CSS pixels</td>
+<td><code>8</code></td>
+<td>Sets corner rounding in custom styles; K2 mode uses <code>--button-rounding</code>.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>Non-negative number, CSS pixels</td>
+<td><code>10</code></td>
+<td>Sets horizontal and vertical spacing between buttons in all styles.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Button styles</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Appearance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>solid</code></td>
+<td>Action-colored background and white text.</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>Transparent background, action-colored border; text uses the theme-aware action ink.</td>
+</tr>
+<tr>
+<td><code>soft</code></td>
+<td>Light mode: action-colored translucent background; dark mode: common dark background.</td>
+</tr>
+<tr>
+<td><code>minimal</code></td>
+<td>Transparent background and no visible action-colored border.</td>
+</tr>
+<tr>
+<td><code>k2</code></td>
+<td>Uses CSS variables from the active K2 Style Profile and semantic K2 button roles.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Button sizes</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th style="text-align:right">Font size</th>
+<th style="text-align:right">Vertical / horizontal padding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>small</code></td>
+<td style="text-align:right">12 px</td>
+<td style="text-align:right">6 / 12 px</td>
+</tr>
+<tr>
+<td><code>medium</code></td>
+<td style="text-align:right">14 px</td>
+<td style="text-align:right">10 / 20 px</td>
+</tr>
+<tr>
+<td><code>large</code></td>
+<td style="text-align:right">16 px</td>
+<td style="text-align:right">14 / 26 px</td>
+</tr>
+</tbody>
+</table></div>
+<p>In K2 mode, typography, padding and rounding are derived from available K2 tokens and the component's CSS, not from <code>buttonSize</code> or <code>borderRadius</code>. This is a token-based reproduction of native styling, not an actual native K2 Button control. Exact pixel parity is not guaranteed.</p>
+<h3>Responsive behavior</h3>
+<p>Buttons wrap or use additional grid rows when container width is insufficient. At viewport widths of 480 px or less, buttons are displayed in a single full-width column. With <code>equalWidth: true</code>, widths are recalculated when rendered actions or measured typography change; a loading indicator may temporarily change measured width. With <code>alignment: "stretch"</code> and equal widths enabled, grid columns share the available width; an incomplete final row does not necessarily fill it.</p>
+<h2 id="3-confirmation-and-progress">3. Confirmation and progress</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type / supported values</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>confirmActions</code></td>
+<td>Array of strings</td>
+<td><code>[]</code></td>
+<td>Names of actions that require confirmation via the browser's standard confirmation dialog. Exact display-label matching, case-insensitive. Empty array disables confirmation.</td>
+</tr>
+<tr>
+<td><code>showLoading</code></td>
+<td>Boolean</td>
+<td><code>true</code></td>
+<td>Displays a spinner on the selected action during the temporary execution lock; other buttons are disabled during the lock. False hides the spinner, not the lock.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example: <code>confirmActions: ["Reject", "Cancel"]</code>.</p>
+<p>Confirmation also applies in selection-only mode. A cancelled confirmation prevents the component from selecting/submitting that action.</p>
+<h2 id="4-diagnostics-and-timing">4. Diagnostics and timing</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type / recommended values</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>debug</code></td>
+<td>Boolean</td>
+<td><code>true</code></td>
+<td>Enables informational console logging. Errors and the missing-profile warning can still be reported when false.</td>
+</tr>
+<tr>
+<td><code>refreshInterval</code></td>
+<td>Positive integer in milliseconds; suggested 250–1000</td>
+<td><code>500</code></td>
+<td>Polling interval for detecting markers, available actions, native control states and layout changes. Avoid unnecessarily short intervals.</td>
+</tr>
+<tr>
+<td><code>submitDelay</code></td>
+<td>Non-negative integer in milliseconds; suggested starting point 300</td>
+<td><code>300</code></td>
+<td>Delay after native action selection before triggering the original K2 submission button. Applies only when <code>autoSubmit</code> is true.</td>
+</tr>
+<tr>
+<td><code>unlockDelay</code></td>
+<td>Non-negative integer in milliseconds; suggested starting point 2500</td>
+<td><code>2500</code></td>
+<td>Temporary lock duration after the native submission button is clicked. Applies to direct execution mode.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Numeric recommendations are operational guidance, not enforced validation limits. The component does not await completion of K2 rules. Increasing a timeout does not guarantee rule completion or prevent duplicate submissions; verify slow operations, validation failures and retry scenarios in the target application. Server-side workflow state and permissions remain the source of truth.</p>
+<h2 id="5-individual-action-appearance-actionstyles">5. Individual action appearance — <code>actionStyles</code></h2>
+<p><strong>Type:</strong> Object. <strong>Default:</strong> <code>{}</code>.</p>
+<p>Keys are complete displayed workflow action names, matched case-insensitively. Each value is an object supporting these optional properties:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>color</code></td>
+<td>String; use six-digit hexadecimal <code>#RRGGBB</code></td>
+<td>Primary custom-style action color. Six-digit hex is necessary for the intended light Soft tint, which appends <code>18</code> as an alpha channel.</td>
+</tr>
+<tr>
+<td><code>darkColor</code></td>
+<td>CSS color string</td>
+<td>Text color in dark mode for non-solid custom styles. Defaults to white when absent.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>String</td>
+<td>Plain text symbol; an empty string suppresses the glyph. HTML and SVG are not interpreted.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-javascript">actionStyles: {
+    "Approve": { color: "#15803D", darkColor: "#86EFAC", icon: "✓" },
+    "Request Information": { color: "#2563EB", darkColor: "#93C5FD", icon: "?" },
+    "Escalate": { color: "#9333EA", darkColor: "#D8B4FE", icon: "↑" }
+},
+</code></pre>
+<p>Built-in palette matching checks the complete label, then its first whitespace-separated word, then a neutral fallback. Custom overrides match the complete label only. <code>showIcons</code> must be true to display icons. In active K2 mode, <code>color</code> and <code>darkColor</code> do not override the profile; custom <code>icon</code> remains supported. These colors apply again when K2 fallback is used.</p>
+<h2 id="6-k2-style-profile-mapping-k2stylemapping">6. K2 Style Profile mapping — <code>k2StyleMapping</code></h2>
+<p><strong>Type:</strong> Object mapping action labels to style roles.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>K2 button role</th>
+<th>CSS token family</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>normal</code></td>
+<td>Normal</td>
+<td><code>--button-*</code></td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>Main Action</td>
+<td><code>--primary-button-*</code></td>
+</tr>
+<tr>
+<td><code>quiet</code></td>
+<td>Quiet Action</td>
+<td><code>--quiet-button-*</code></td>
+</tr>
+<tr>
+<td><code>destructive</code></td>
+<td>Destructive Action</td>
+<td><code>--destructive-button-*</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The component checks the complete displayed action label first, then its first whitespace-separated word, then the <code>default</code> entry. Matching is case-insensitive; use the lowercase key <code>default</code>. Unknown role values resolve to <code>normal</code>.</p>
+<p>Default mapping: Approve/Accept/Submit → main; Reject/Decline → destructive; Rework/Return/Revise/Cancel → quiet; all other actions → normal.</p>
+<pre><code class="language-javascript">k2StyleMapping: {
+    Approve: "main",
+    Reject: "destructive",
+    Rework: "quiet",
+    "Send to Finance": "main",
+    "Request Information": "normal",
+    "Return to Initiator": "quiet",
+    "Terminate Request": "destructive",
+    default: "normal"
+},
+</code></pre>
+<p>Mapping changes appearance only; it does not change workflow values, permissions or execution.</p>
+<h2 id="7-k2-fallback-k2fallbackstyle">7. K2 fallback — <code>k2FallbackStyle</code></h2>
+<p><strong>Type:</strong> String. <strong>Default:</strong> <code>"solid"</code>. <strong>Supported values:</strong> <code>solid</code>, <code>outline</code>, <code>soft</code>, <code>minimal</code>.</p>
+<p>When <code>buttonStyle: "k2"</code> is selected, the component checks whether all four button token families expose background, border and text color variables in the DataLabel scope (12 base variables). If any are missing, it uses the configured custom style and logs a warning. An invalid fallback value is replaced with <code>solid</code>. The fallback is not a guarantee of compatibility with every older K2 runtime; the native Drop-Down List widget interface is still required.</p>
+<h2 id="8-configuration-precedence">8. Configuration precedence</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parameter or feature</th>
+<th>Active K2 mode</th>
+<th>Custom styles / K2 fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>k2StyleMapping</code></td>
+<td>Applied</td>
+<td>Not applied</td>
+</tr>
+<tr>
+<td><code>actionStyles.color</code>, <code>actionStyles.darkColor</code></td>
+<td>Ignored</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td><code>actionStyles.icon</code>, <code>showIcons</code></td>
+<td>Applied</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td><code>buttonSize</code>, <code>borderRadius</code>, <code>theme</code></td>
+<td>Profile styling takes precedence</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td><code>alignment</code>, <code>gap</code>, <code>equalWidth</code></td>
+<td>Applied</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>Confirmation, loading, execution and native control visibility</td>
+<td>Applied</td>
+<td>Applied</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-example-presets">9. Example presets</h2>
+<p>Replace these individual entries in the complete configuration object.</p>
+<p><strong>Corporate K2 profile</strong></p>
+<pre><code class="language-javascript">buttonStyle: "k2",
+alignment: "left",
+equalWidth: true,
+showIcons: false,
+confirmActions: ["Reject"],
+</code></pre>
+<p><strong>Modern custom appearance</strong></p>
+<pre><code class="language-javascript">buttonStyle: "soft",
+alignment: "center",
+buttonSize: "medium",
+equalWidth: true,
+showIcons: true,
+borderRadius: 10,
+gap: 12,
+</code></pre>
+<p><strong>Selection-only diagnostics</strong></p>
+<pre><code class="language-javascript">autoSubmit: false,
+hideDropdown: false,
+hideSubmitButton: false,
+debug: true,
+</code></pre>
+<p><strong>Full-width action layout</strong></p>
+<pre><code class="language-javascript">buttonStyle: "outline",
+alignment: "stretch",
+buttonSize: "large",
+equalWidth: true,
+showIcons: true,
+</code></pre>
+<h2 id="10-additional-configuration-examples">10. Additional configuration examples</h2>
+<p><strong>Destructive actions with confirmation</strong></p>
+<pre><code class="language-javascript">confirmActions: ["Reject", "Terminate Request"],
+showLoading: true,
+</code></pre>
+<p><strong>Natural-width buttons and visible native controls</strong></p>
+<pre><code class="language-javascript">equalWidth: false,
+hideDropdown: false,
+hideSubmitButton: false,
+</code></pre>
+<p><strong>Profile fallback and custom colors</strong></p>
+<pre><code class="language-javascript">buttonStyle: "k2",
+k2FallbackStyle: "outline",
+showIcons: true,
+actionStyles: {
+    "Request Information": { color: "#2563EB", darkColor: "#93C5FD", icon: "?" }
+},
+</code></pre>
+<p><strong>Quiet operation after testing</strong></p>
+<pre><code class="language-javascript">debug: false,
+refreshInterval: 500,
+submitDelay: 300,
+unlockDelay: 2500,
+</code></pre>
+<p>See the <a href="../demo/index.html">Configuration Builder</a> for a complete, copyable configuration object, and <a href="../examples/configurations.md">configuration recipes</a> for more examples.</p>
+<h2 id="11-implementation-notes">11. Implementation notes</h2>
+<ul>
+<li>Multiple DataLabel markers on a page share a single configuration in this version. Use one matching native dropdown per marker and an unambiguous submission button in the same View.</li>
+<li>The component uses internal K2 client-side widget interfaces. Validate compatibility after K2 upgrades or Fix Packs.</li>
+<li>K2 profile mode has been visually demonstrated on K2 5.9.1. The author confirmed the corrected equal-width layout in K2 5.9.1 Runtime (Beta 3, the functional baseline of v0.3.0). Full regression testing in each target application is still required.</li>
+<li>Keep configuration comments in this documentation, not the DataLabel expression.</li>
+</ul>
+</article></div></main><footer>Community extension · MIT licensed · Not an official Nintex product. <a href="../LICENSE">License</a></footer><script>document.querySelectorAll('pre').forEach(pre=>{const bar=document.createElement('div');bar.className='copybar';const b=document.createElement('button');b.type='button';b.className='ui';b.textContent='Copy code';bar.append(b);pre.before(bar);b.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied';}catch(e){b.textContent='Select and copy manually';}};});</script></body></html>
