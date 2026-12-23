@@ -1,5 +1,11 @@
 # Changelog
 
+## Configuration Builder update for v0.3.0
+- Copy or download the complete DataLabel installation script with the current configuration, including script tags.
+- Retain configuration-only export as an advanced option and clearly distinguish the original default script.
+- Disable complete export if the template is unavailable or the settings are invalid; offer manual selection if clipboard access fails.
+- Runtime engine and installation distributions are unchanged.
+
 ## v0.3.0 — K2 Style Profile & Equal Width (2026-12-14)
 - Added `k2` rendering mode, native semantic role mapping and token-based custom-style fallback.
 - Added equal-width responsive grid and corrected DataLabel width handling (Beta 3).

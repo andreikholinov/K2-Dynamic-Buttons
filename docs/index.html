@@ -2,7 +2,7 @@
 <p><strong>Version:</strong> 0.3.0<br/>
 <strong>Platform:</strong> Nintex Automation (K2) SmartForms<br/>
 <strong>Status:</strong> Public preview; K2 Style Profile support and the corrected layout were verified by the author in K2 5.9.1; validate each deployment.</p>
-<p>This reference describes the actual behavior of the v0.3.0 distribution. Edit the <code>config</code> object at the beginning of the DataLabel installation script. Keep all configuration keys present; this version does not merge an incomplete configuration with a separate default object. Examples below are replacements for individual properties, not standalone scripts. Keep comments and license text outside the DataLabel payload. The repository's MIT License remains a separate file.</p>
+<p>This reference describes the actual behavior of the v0.3.0 distribution. Use <strong>Copy installation script</strong> in the <a href="../demo/index.html">Configuration Builder</a> to generate the complete DataLabel script with current settings. Alternatively, edit the <code>config</code> object at the beginning of the existing DataLabel installation script. Keep all configuration keys present; this version does not merge an incomplete configuration with a separate default object. Examples below are replacements for individual properties, not standalone scripts. Keep comments and license text outside the DataLabel payload. The repository's MIT License remains a separate file.</p>
 <h2 id="default-configuration">Default configuration</h2>
 <pre><code class="language-javascript">const config = {
     markerName: "K2ActionButtons",
@@ -449,7 +449,7 @@ refreshInterval: 500,
 submitDelay: 300,
 unlockDelay: 2500,
 </code></pre>
-<p>See the <a href="../demo/index.html">Configuration Builder</a> for a complete, copyable configuration object, and <a href="../examples/configurations.md">configuration recipes</a> for more examples.</p>
+<p>See the <a href="../demo/index.html">Configuration Builder</a> for a complete, ready-to-paste installation script or a standalone copyable configuration object, and <a href="../examples/configurations.md">configuration recipes</a> for more examples.</p>
 <h2 id="11-implementation-notes">11. Implementation notes</h2>
 <ul>
 <li>Multiple DataLabel markers on a page share a single configuration in this version. Use one matching native dropdown per marker and an unambiguous submission button in the same View.</li>

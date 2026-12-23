@@ -37,13 +37,13 @@ A client-side extension for Nintex Automation (K2) SmartForms, previously develo
    | Visible | Yes |
    | Text / Expression | Entire installation script |
 
-4. Copy the entire [DataLabel script](dist/K2DynamicButtons-v0.3.0-DataLabel.txt), including its `<script>` tags, into the DataLabel Text or associated Expression. Adjust `submitButtonName` in the configuration if required. Use only trusted reviewed code; disabling HTML sanitization allows script execution.
-5. For the first run, set `autoSubmit`, `hideDropdown`, and `hideSubmitButton` to `false`. Save/check in the View and Form as appropriate and open a test task in Runtime. Verify each generated button selects the correct native action. Existing change rules may still run.
+4. Open the [Configuration Builder](demo/index.html), choose the desired settings, and verify that `markerName` and `submitButtonName` exactly match the control names (case-sensitive). Click **Copy installation script** (or **Download installation script**) and paste the entire generated text, including its `<script>` tags, into the DataLabel Text or associated Expression. The [original default script](dist/K2DynamicButtons-v0.3.0-DataLabel.txt) is also available but does not include custom Builder settings. Use only trusted reviewed code; disabling HTML sanitization allows script execution.
+5. For the first run, use the **Selection-only troubleshooting** preset or set `autoSubmit`, `hideDropdown`, and `hideSubmitButton` to `false` before exporting. Save/check in the View and Form as appropriate and open a test task in Runtime. Verify each generated button selects the correct native action. Existing change rules may still run.
 6. Enable `autoSubmit: true` and test actual task submission, validation failures, confirmation cancellation and long-running rules on disposable tasks. Once verified, enable both hide settings. Do not remove the native controls or their rules.
 
 ## Configuration
 
-Edit the `config` object at the top of the installation script. The standalone JavaScript file contains the same implementation without script tags; server hosting is optional, not required for this release.
+For a configuration change, select the new preset or settings in the [Configuration Builder](demo/index.html), click **Copy installation script**, and replace the complete existing DataLabel script. Save/check in the View and Form as appropriate, then reload Runtime. Alternatively, use **Advanced: export configuration only** to replace just the existing `const config` block. The standalone JavaScript file contains the same implementation without script tags; server hosting is optional, not required for this release.
 
 The default mode is `buttonStyle: "k2"`, `equalWidth: true`, `showIcons: false`. To keep the v0.2.0 visual appearance, select `buttonStyle: "solid"`, `equalWidth: false`, `showIcons: true`.
 
@@ -56,7 +56,7 @@ confirmActions: ["Reject"],
 k2FallbackStyle: "solid",
 ```
 
-These are property replacements inside the full configuration object, not a standalone script. See the [complete configuration reference](docs/configuration-reference.md) for all 22 properties, defaults, allowed values, precedence, examples and operational limitations. The [Configuration Builder](demo/index.html) generates a full `const config` block that can replace the existing block. It previews the actual distributed script with a simulated K2 widget and illustrative profile tokens.
+These are property replacements inside the full configuration object, not a standalone script. See the [complete configuration reference](docs/configuration-reference.md) for all 22 properties, defaults, allowed values, precedence, examples and operational limitations. The [Configuration Builder](demo/index.html) exports a complete installation script with the selected settings, or the full `const config` block separately. It previews the actual distributed script with a simulated K2 widget and illustrative profile tokens.
 
 ## How it works
 
@@ -81,6 +81,7 @@ The author confirmed Style Profile inheritance and the Beta 3 layout correction 
 |---|---|
 | No buttons | Literal/Sanitize HTML/Visible, exact marker name, same-cell placement, populated list |
 | Disabled buttons | Native dropdown or button state, unique submission control name |
+| Style has not changed | Export the complete script after changing settings; the original default TXT always uses K2 mode. Reload Runtime and inspect `window.K2ActionButtons?.config` in the console. |
 | Wrong alignment | Available table cell width, `alignment`, `equalWidth`; narrow layouts wrap |
 | K2 colors not applied | Confirm the active Style Profile exposes all required button tokens; check fallback warning |
 | Syntax error in DataLabel | Copy entire TXT; avoid all comments in the DataLabel (K2 may strip line breaks) |

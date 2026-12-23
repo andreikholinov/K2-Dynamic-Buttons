@@ -4,7 +4,7 @@
 **Platform:** Nintex Automation (K2) SmartForms  
 **Status:** Public preview; K2 Style Profile support and the corrected layout were verified by the author in K2 5.9.1; validate each deployment.
 
-This reference describes the actual behavior of the v0.3.0 distribution. Edit the `config` object at the beginning of the DataLabel installation script. Keep all configuration keys present; this version does not merge an incomplete configuration with a separate default object. Examples below are replacements for individual properties, not standalone scripts. Keep comments and license text outside the DataLabel payload. The repository's MIT License remains a separate file.
+This reference describes the actual behavior of the v0.3.0 distribution. Use **Copy installation script** in the [Configuration Builder](../demo/index.html) to generate the complete DataLabel script with the current settings. Alternatively, edit the `config` object at the beginning of the existing DataLabel installation script. Keep all configuration keys present; this version does not merge an incomplete configuration with a separate default object. Examples below are replacements for individual properties, not standalone scripts. Keep comments and license text outside the DataLabel payload. The repository's MIT License remains a separate file.
 
 ## Default configuration
 
@@ -264,7 +264,7 @@ submitDelay: 300,
 unlockDelay: 2500,
 ```
 
-See the [Configuration Builder](../demo/index.html) for a complete, copyable configuration object, and [configuration recipes](../examples/configurations.md) for more examples.
+See the [Configuration Builder](../demo/index.html) for a complete, ready-to-paste installation script or a standalone copyable configuration object, and [configuration recipes](../examples/configurations.md) for more examples.
 
 ## 11. Implementation notes
 
